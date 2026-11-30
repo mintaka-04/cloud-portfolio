@@ -91,7 +91,7 @@ export default {
           ]
         })}
         ${imageUrl('../../assets/images/bottleneck_experiments/v1/v1-cpu-memory-graph.png', 'CPU 및 메모리 그래프')}
-        <p class="body-text" style="margin-top:16px;">80~100 VUs 구간에서 CPU 사용률이 99%에 도달하였습니다. CPU 사용률이 급격히 상승하는 구간을 확인하였으며, 과부하 시점에 SSM 접속이 불가능한 현상이 발생하였습니다. 동일 시점부터 CloudWatch Agent를 통한 CPU 및 메모리 메트릭 수집도 중단되었습니다.</p>
+        <p class="body-text" style="margin-top:16px;">80~100 VUs 구간에서 CPU 사용률이 99%에 도달하였습니다. CPU 사용률이 급격히 상승하는 구간을 확인하였으며, 과부하 시점에 SSM 접속이 불가능한 현상이 발생하였습니다. 동일 시점부터 CloudWatch Agent를 통해 수집하던 메모리 메트릭이 중단되었습니다. CPU 사용률(CPUUtilization)은 Agent와 무관하게 EC2가 기본 제공하는 메트릭이므로 이후에도 계속 기록되었습니다.</p>
       `)}
     `),
 
