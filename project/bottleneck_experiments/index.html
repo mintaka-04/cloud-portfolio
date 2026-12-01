@@ -307,7 +307,7 @@
   }
 
   /* ---- Limitations ---- */
-  .limits{ list-style: none; max-width: 820px; }
+  .limits{ list-style: none; }
   .limits li{
     position: relative;
     padding-left: 18px;
@@ -323,7 +323,97 @@
     color: var(--accent);
     font-weight: 700;
   }
-  .limits strong{ color: var(--ink); font-weight: 500; }
+  .limits strong{ display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+
+  /* ---- Operations Retrospective ---- */
+  .retro-intro{
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    word-break: keep-all;
+    margin-bottom: 24px;
+  }
+  .retro-wrap{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 28px 8px;
+  }
+  .retro{
+    width: 100%;
+    border-collapse: collapse;
+    word-break: keep-all;
+  }
+  .retro th{
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--ink-soft);
+    padding: 18px 16px 18px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .retro th.tobe{ color: var(--accent); }
+  .retro td{
+    vertical-align: top;
+    padding: 26px 22px 26px 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+  .retro tbody tr + tr td{ border-top: 1px solid var(--line); }
+  .retro td.no{
+    width: 64px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    padding-top: 28px;
+  }
+  .retro td.area{
+    width: 170px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .retro td.tobe{
+    font-weight: 500;
+    color: var(--ink);
+    padding-right: 0;
+  }
+  @media (max-width: 819px){
+    .retro-wrap{ padding: 4px 20px; }
+    .retro, .retro tbody, .retro tr, .retro td{ display: block; width: 100%; }
+    .retro thead{ display: none; }
+    .retro tr{ padding: 22px 0 8px; }
+    .retro tbody tr + tr{ border-top: 1px solid var(--line); }
+    .retro tbody tr + tr td{ border-top: none; }
+    .retro td, .retro td.no, .retro td.area{ width: 100%; padding: 0 0 12px; }
+    .retro td.area{ font-size: 16px; }
+    .retro td.no{ padding-bottom: 4px; }
+    .retro td[data-label]::before{
+      content: attr(data-label);
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--ink-soft);
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+    .retro td.tobe::before{ color: var(--accent); }
+  }
+  .retro-outro{
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    word-break: keep-all;
+    margin-top: 24px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
+  }
 
   /* ---- Explore ---- */
   .explore{
@@ -416,7 +506,12 @@
     .section-head{ margin-bottom: 20px; }
 
     /* 페이지 중간에서 분할되지 않도록 */
-    .hero, .info-card, .results, .step, .limits, .explore, .card{
+    .retro-wrap{ padding: 6px 16px; }
+    .retro td{ font-size: 11.5px; padding: 16px 14px 16px 0; }
+    .retro td.area{ width: 120px; font-size: 12.5px; }
+    .retro td.no{ width: 40px; padding-top: 18px; }
+
+    .hero, .info-card, .results, .step, .limits, .explore, .card, .retro tr{
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -650,7 +745,6 @@
       </div>
       <ul class="limits">
         <li><strong>AI 작업은 OpenAI RPD 제한으로 Queue 적체가 남아 있습니다.</strong> API 에러율 0%는 요청 접수 기준이며, 표준 부하 테스트에서 ai-queue에 최대 11,227건이 쌓였습니다(Oldest Message Age 최대 513초).</li>
-        <li><strong>Connection 고갈은 테스트 조건에서 재현되지 않았지만, 충분한 운영 여유를 검증한 것은 아닙니다.</strong> 최대 관측 74(max_connections 79) 중 애플리케이션 연결은 64였고, 나머지 세션의 정확한 종류는 확인하지 못했습니다.</li>
         <li><strong>VU는 실제 사용자 수가 아닙니다.</strong> 각 VU는 기록 생성과 상세 조회 요청 2건을 수행한 뒤 1초 대기하는 동작을 반복하며, 표준 부하 테스트의 평균 처리량은 약 34 req/s입니다.</li>
         <li><strong>AWS 프리티어 종료 후 비용 발생을 방지하기 위해 인프라 리소스를 중지 또는 삭제했습니다.</strong> 모든 수치는 테스트 당시 수집한 지표와 로그를 기준으로 합니다.</li>
       </ul>
@@ -684,6 +778,69 @@
           <p>최종 구조에 대한 부하 테스트 및 Soak Test 결과입니다.</p>
         </a>
       </div>
+    </section>
+
+    <!-- 05 Operations Retrospective -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="mono-label accent">Section 05</div>
+          <h2>Operations Retrospective</h2>
+          <p class="desc">성능 개선 이후, 운영 관점에서 다시 본 한계</p>
+        </div>
+      </div>
+      <p class="retro-intro">Moodot은 성능과 처리량 개선에 집중했고, 데이터 보호와 장애 복구는 설계 범위에 넣지 않았습니다. 아래는 프로젝트를 운영 관점에서 다시 보며 찾은 한계와 후속 개선 방향입니다.</p>
+      <div class="retro-wrap">
+        <table class="retro">
+          <thead>
+            <tr>
+              <th class="no">No.</th>
+              <th>검토 영역</th>
+              <th>당시 구성 및 검증 상태</th>
+              <th>운영상 영향 및 한계</th>
+              <th class="tobe">개선 방향 →</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="no">01</td>
+              <td class="area">백업·복구</td>
+              <td data-label="당시 구성 및 검증 상태">RDS 백업·복구 정책을 따로 설계하거나 확인하지 않았고, 복구 테스트를 하지 않음</td>
+              <td data-label="운영상 영향 및 한계">데이터가 손상되거나 실수로 삭제됐을 때 복구 가능한 시점, 절차, 소요 시간을 알 수 없음</td>
+              <td class="tobe" data-label="개선 방향">자동 백업 보존 기간과 PITR 설정을 확인하고, 별도 환경에서 복구 테스트로 데이터 정합성과 RTO/RPO 측정</td>
+            </tr>
+            <tr>
+              <td class="no">02</td>
+              <td class="area">장애 대응</td>
+              <td data-label="당시 구성 및 검증 상태">Single-AZ RDS. 성능 지표는 관측했지만, DB 장애를 감지하고 복구하는 시나리오는 설계·검증하지 않음</td>
+              <td data-label="운영상 영향 및 한계">DB 인스턴스나 AZ에 장애가 나면 기록 저장·조회에 영향이 생길 수 있지만, 그 범위와 복구 시간을 확인하지 못함</td>
+              <td class="tobe" data-label="개선 방향">Multi-AZ 검토, DB 연결 실패·API 오류율·Queue 대기 시간 알람, 장애 시나리오 테스트</td>
+            </tr>
+            <tr>
+              <td class="no">03</td>
+              <td class="area">실패 메시지 처리</td>
+              <td data-label="당시 구성 및 검증 상태">각 Queue에 DLQ를 구성했지만, DLQ 메시지 확인과 재처리(redrive) 절차는 구현·검증하지 않음</td>
+              <td data-label="운영상 영향 및 한계">실패 메시지는 보관되지만, 원인을 확인하고 안전하게 다시 처리하는 운영 절차가 없음</td>
+              <td class="tobe" data-label="개선 방향">DLQ 적재 알림, 재처리 절차 문서화, 중복 처리 방지를 확인한 뒤 redrive 테스트</td>
+            </tr>
+            <tr>
+              <td class="no">04</td>
+              <td class="area">재현 가능한 구성</td>
+              <td data-label="당시 구성 및 검증 상태">AWS 리소스를 콘솔에서 수동으로 구성하고 설정을 화면 캡처로 기록. 자동화는 애플리케이션 배포(GitHub Actions)까지만</td>
+              <td data-label="운영상 영향 및 한계">같은 인프라를 코드만으로 다시 만들고 설정이 일치하는지 확인하는 절차가 없음</td>
+              <td class="tobe" data-label="개선 방향">Terraform 등으로 인프라를 코드화하고 별도 환경에서 재구축 검증</td>
+            </tr>
+            <tr>
+              <td class="no">05</td>
+              <td class="area">Connection 운영 여유</td>
+              <td data-label="당시 구성 및 검증 상태">최종 Soak Test에서 FATAL 0건, 최대 74/79 관측. api-server Pool(max 10)에는 대기 타임아웃이 없어 기본값인 무한 대기가 적용됨(코드 확인). 예약 영역과 일부 세션의 출처는 확인하지 못함</td>
+              <td data-label="운영상 영향 및 한계">테스트 조건에서는 고갈이 재현되지 않았지만, 부하가 더 높아지면 api-server 요청이 에러 없이 Pool에서 계속 기다리다 응답 지연으로 이어질 수 있음. 배포 중 Task가 겹치는 상황의 여유도 검증하지 않음</td>
+              <td class="tobe" data-label="개선 방향">Pool 대기 타임아웃을 설정해 빠르게 실패하도록 하고, 서비스별 Connection 예산 관리, 배포 시 최대 Task 수를 반영한 용량 검증, Connection 사용량 알람</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="retro-outro">이러한 운영상 한계를 보완하기 위해 별도의 Infrastructure Operations Lab을 구성하고, Linux 서버 운영, 데이터 백업·복구, 인프라 재현성과 자동화를 단계적으로 검증할 계획입니다.</p>
     </section>
 
     <footer>cloud-portfolio / bottleneck-experiments</footer>
